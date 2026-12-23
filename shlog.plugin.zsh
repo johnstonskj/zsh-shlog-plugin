@@ -30,8 +30,7 @@ elif [[ -n "${BASH_VERSION}" ]]; then
 fi
 
 ###################################################################################################
-# @section Constants
-# @description Constants for log levels.
+# Constants
 #
 
 if [[ -z "${LOG_LEVEL_OFF}" ]]; then
@@ -57,18 +56,17 @@ if [[ -z "${LOG_LEVEL_TRACE}" ]]; then
 fi
 
 ###################################################################################################
-# @section Global Variables
-# @description
+# Global Variables
 #
 # These are client assignable, they need to be stand-alone to allow for customization.
 #
 
-SHLOG_NOCOLOR=${SHLOG_NOCOLOR:-0}                          # 0 means colorize.
-SHLOG_LEVEL=${SHLOG_LEVEL:-${LOG_LEVEL_OFF}}               # no logging by default.
-SHLOG_FORMATTER=${SHLOG_FORMATTER:-log_formatter_default}  # message formatter.
+typeset -g SHLOG_NOCOLOR=${SHLOG_NOCOLOR:-0}                          # 0 means colorize.
+typeset -g SHLOG_LEVEL=${SHLOG_LEVEL:-${LOG_LEVEL_OFF}}               # no logging by default.
+typeset -g SHLOG_FORMATTER=${SHLOG_FORMATTER:-log_formatter_default}  # message formatter.
 
 ###################################################################################################
-#  Global State
+# Global State
 #
 # - `_COLORS`: the color set for each log level
 # - `_ICONS`: the icon character for each log level
@@ -85,10 +83,7 @@ else
     SHLOG[_DATE_CMD]="$(which date)"
 fi
 
-############################################################################
-# @section Lifecycle
-# @description Plugin lifecycle functions.
-#
+###################################################################################################
 
 #
 # @description Initialize the logging library as a Zsh plugin.
